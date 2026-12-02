@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Krystian Pakieła — Fotograf, Art Director, Operator</title>
+  <meta name="description" content="Krystian Pakieła — fotograf, art director i operator kamery. Commercial, food, product, celebrities i video.">
+  <meta name="theme-color" content="#ff2a12">
+  <meta property="og:title" content="Krystian Pakieła — Fotograf / Art Director / Operator">
+  <meta property="og:image" content="assets/img/commercial/commercial-05.jpg">
+  <link rel="preload" href="assets/fonts/Archivo-300-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css?v=18">
+  <link rel="stylesheet" href="style.css?v=18">
+  <script src="data.js?v=18" defer></script>
+  <script src="app.js?v=18" defer></script>
+</head>
+<body class="is-loading">
+
+<!-- LOADER -->
+<div class="loader" aria-hidden="true">
+  <div class="loader-count"><span id="loaderNum">000</span></div>
+  <div class="loader-meta"><span>KRYSTIAN PAKIEŁA</span><span>ŁADOWANIE OBRAZU</span></div>
+</div>
+
+<!-- CURSOR -->
+<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
+
+<!-- NAV -->
+<header class="nav">
+  <a href="#top" class="nav-logo">KP<sup>®</sup></a>
+  <nav class="nav-links" aria-label="Nawigacja">
+    <a href="#perspektywy">Perspektywy</a>
+    <a href="#prace">Prace</a>
+    <a href="#sztosy">Video</a>
+    <a href="#o-mnie">O mnie</a>
+  </nav>
+  <a href="#kontakt" class="nav-cta">Pogadajmy ↗</a>
+  <button class="nav-burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+<div class="mobile-menu" aria-hidden="true">
+  <a href="#perspektywy">Perspektywy</a><a href="#prace">Prace</a><a href="#sztosy">Video</a><a href="#o-mnie">O mnie</a><a href="#kontakt">Kontakt</a>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Wprowadzenie">
+    <div class="frame-line">
+      <span>KRYSTIAN PAKIEŁA</span><i></i>
+      <span class="pill">PORTFOLIO&nbsp;2026</span><i></i>
+      <span>PL / WORLDWIDE</span>
+    </div>
+
+    <h1 class="hero-name" aria-label="Krystian Pakieła">
+      <span class="blur-word" data-word="KRYSTIAN"></span>
+      <span class="blur-word big" data-word="PAKIEŁA"></span>
+    </h1>
+
+    <div class="hero-bottom">
+      <p class="hero-lede">Buduję obraz od pomysłu<br>po ostatnią klatkę.</p>
+      <div class="hero-roles">
+        <span class="role-label">(JESTEM)</span>
+        <span class="role-rotator"><span>FOTOGRAFEM</span><span>ART DIRECTOREM</span><span>OPERATOREM</span><span>FOTOGRAFEM</span></span>
+      </div>
+      <a href="#perspektywy" class="hero-scroll">SCROLL ↘</a>
+    </div>
+    <p class="micro-copy" aria-hidden="true">COMMERCIAL — FOOD — PRODUCT — CELEBRITIES — VIDEO — ART DIRECTION — COMMERCIAL — FOOD — PRODUCT — CELEBRITIES — VIDEO — ART DIRECTION — COMMERCIAL — FOOD — PRODUCT </p>
+  </section>
+
+  <!-- HALFTONE LENS -->
+  <section class="lens" aria-label="Soczewka">
+    <canvas id="halftone"></canvas>
+    <div class="lens-copy">
+      <span class="tag">(00) — SOCZEWKA</span>
+      <h2>Patrzę<br><em>inaczej.</em></h2>
+      <p>Przesuń kursor, żeby zobaczyć kadr przez moje oko.</p>
+    </div>
+  </section>
+
+  <!-- THREE PERSPECTIVES -->
+  <section class="persp" id="perspektywy" aria-label="Trzy perspektywy">
+    <div class="persp-sticky">
+      <div class="persp-head">
+        <span class="tag">(01) — TRZY PERSPEKTYWY</span>
+        <div class="persp-tabs" role="tablist">
+          <button role="tab" data-mode="0" class="active"><b>01</b> Fotograf</button>
+          <button role="tab" data-mode="1"><b>02</b> Art Director</button>
+          <button role="tab" data-mode="2"><b>03</b> Operator</button>
+        </div>
+      </div>
+
+      <div class="persp-stage" data-mode="0">
+        <div class="persp-media">
+          <img class="pm pm-0" src="assets/img/celebrities/celebrities-03.jpg" alt="Portret kobiety w nocnym biurze">
+          <img class="pm pm-1" src="assets/img/product/product-08.jpg" alt="Kompozycja produktowa na różowym tle">
+          <video class="pm pm-2" src="assets/video/nespresso-kinoteka.mp4" poster="assets/video/nespresso-kinoteka.jpg" muted loop playsinline preload="none"></video>
+        </div>
+
+        <!-- HUD: photographer -->
+        <div class="hud hud-0" aria-hidden="true">
+          <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+          <div class="af" id="afPoint"></div>
+          <div class="hud-bar"><span>f/1.8</span><span>1/250</span><span>ISO 400</span><span>85mm</span><span class="meter"><b></b></span><span>RAW</span></div>
+        </div>
+        <!-- HUD: art director -->
+        <div class="hud hud-1" aria-hidden="true">
+          <div class="grid3"><i></i><i></i><i></i><i></i></div>
+          <div class="swatches"><span style="--c:#d8417f"></span><span style="--c:#f2c3d4"></span><span style="--c:#fbf2f4"></span><span style="--c:#ff2a12"></span></div>
+          <div class="ad-notes"><span>→ kolor prowadzi markę</span><span>→ jedna myśl na kadr</span><span>→ światło = nastrój</span></div>
+        </div>
+        <!-- HUD: operator -->
+        <div class="hud hud-2" aria-hidden="true">
+          <div class="letterbox top"></div><div class="letterbox bot"></div>
+          <div class="rec"><b></b>REC <span id="tc">00:00:00:00</span></div>
+          <div class="op-meta"><span>4K · 25P</span><span>S-LOG3</span><span>2.39:1</span></div>
+        </div>
+
+        <div class="persp-text">
+          <div class="pt pt-0"><h3>FOTOGRAF</h3><p>Portret, produkt, food, koncert. Światło ustawiam tak, żeby zdjęcie pracowało za markę — w kampanii, w social mediach i na billboardzie.</p></div>
+          <div class="pt pt-1"><h3>ART DIRECTOR</h3><p>Zanim padnie pierwszy klaps: koncept, moodboard, paleta, scenografia, casting. Pilnuję, żeby każdy materiał mówił jednym językiem.</p></div>
+          <div class="pt pt-2"><h3>OPERATOR</h3><p>Kamera w ruchu: reklama, film firmowy, rekrutacyjny, pion do social mediów. Od zdjęć po kolor i montaż.</p></div>
+        </div>
+      </div>
+      <div class="persp-progress"><i></i></div>
+    </div>
+  </section>
+
+  <!-- 3D SPACE -->
+  <section class="space" id="przestrzen" aria-label="Przestrzeń">
+    <div class="space-sticky">
+      <div class="space-world" id="spaceWorld"></div>
+      <div class="space-title">
+        <span class="tag">(02) — PRZESTRZEŃ</span>
+        <h2>WEJDŹ<br>W KADR</h2>
+      </div>
+      <div class="space-hud"><span id="spaceDepth">Z: 0000</span><span>SCROLL = RUCH KAMERY</span></div>
+    </div>
+  </section>
+
+  <!-- WORK INDEX -->
+  <section class="index" id="prace" aria-label="Kategorie prac">
+    <div class="index-head">
+      <h2 class="mega">PRACE</h2>
+      <p>Różne światy, jedno oko. Najedź, żeby podejrzeć, kliknij, żeby wejść.</p>
+    </div>
+    <ul class="index-list" id="indexList"></ul>
+    <div class="index-preview" aria-hidden="true"><img alt=""></div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="galeria" aria-label="Galeria">
+    <div class="gallery-bar">
+      <span class="tag">(03) — GALERIA</span>
+      <div class="filters" id="filters"></div>
+      <div class="view-toggle" role="group" aria-label="Widok">
+        <button data-view="masonry" class="active">Siatka</button>
+        <button data-view="strip">Taśma</button>
+      </div>
+    </div>
+    <div class="masonry" id="masonry"></div>
+  </section>
+
+  <!-- HOT CUTS -->
+  <section class="hot" id="sztosy" aria-label="Najlepsze realizacje video">
+    <div class="hot-head">
+      <span class="tag">(★) — WYBÓR AUTORA</span>
+      <h2 class="hot-title"><span>SZTOSY</span><span class="hot-title-o" aria-hidden="true">SZTOSY</span></h2>
+      <p>Moje ulubione realizacje. Przewiń, przeciągnij albo kliknij boczny kadr. Środkowy gra — kliknij go, żeby obejrzeć z dźwiękiem.</p>
+    </div>
+    <div class="hot-stage" id="hotStage"></div>
+    <div class="hot-ui">
+      <button class="hot-prev" aria-label="Poprzedni film">←</button>
+      <div class="hot-meta">
+        <span class="hot-count" id="hotCount">01 / 09</span>
+        <h3 id="hotTitle">—</h3>
+        <p id="hotDesc">—</p>
+      </div>
+      <button class="hot-next" aria-label="Następny film">→</button>
+    </div>
+    <div class="hot-dots" id="hotDots"></div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="video" id="video" aria-label="Video">
+    <div class="video-frame">
+      <div class="frame-line light">
+        <span>REALIZACJE VIDEO</span><i></i>
+        <span class="pill">PARTIA&nbsp;II</span><i></i>
+        <span>@KOMBO.UNIT</span>
+      </div>
+      <h2 class="video-title">W RUCHU</h2>
+      <p class="micro-copy">REKLAMA — FILM FIRMOWY — REKRUTACJA — EDUKACJA — FOOD — FASHION — SOCIAL VERTICAL — PODCAST — REKLAMA — FILM FIRMOWY — REKRUTACJA — EDUKACJA — FOOD — FASHION — SOCIAL VERTICAL — PODCAST</p>
+    </div>
+
+    <div class="reel-feature" data-video="assets/video/nespresso-kinoteka.mp4" data-title="Nespresso × Kinoteka">
+      <video src="assets/video/nespresso-kinoteka.mp4" poster="assets/video/nespresso-kinoteka.jpg" muted loop playsinline preload="metadata"></video>
+      <div class="reel-feature-info">
+        <span class="tag">FEATURED</span>
+        <h3>Nespresso × Kinoteka</h3>
+        <p>Kawa i spotkania w Kinotece</p>
+        <span class="play-btn">▶ Odtwórz z dźwiękiem</span>
+      </div>
+    </div>
+
+    <h3 class="video-sub"><span>(A)</span> W pionie <small>9:16 — social first</small></h3>
+    <div class="reel-rail" id="railVertical"></div>
+
+    <h3 class="video-sub"><span>(B)</span> W poziomie <small>16:9 — kampanie i filmy marek</small></h3>
+    <div class="reel-grid" id="gridLandscape"></div>
+  </section>
+
+  <!-- CLIENTS MARQUEE -->
+  <section class="marquee" aria-label="Marki, które nam zaufały">
+    <span class="marquee-label">ZAUFALI NAM</span>
+    <div class="marquee-track">
+      <span>ROSSMANN</span><b>✺</b><span>POLSAT</span><b>✺</b><span>TVP — TELEWIZJA POLSKA</span><b>✺</b><span>FISKARS</span><b>✺</b><span>PHILIPS</span><b>✺</b><span>SMOLNA</span><b>✺</b><span>AKSON STUDIO</span><b>✺</b><span>BIG PICTURE</span><b>✺</b><span>NESPRESSO</span><b>✺</b><span>GREENMAX</span><b>✺</b><span>BIGRAM</span><b>✺</b><span>GOBRAIN</span><b>✺</b><span>AVORA CORE</span><b>✺</b>
+      <span>ROSSMANN</span><b>✺</b><span>POLSAT</span><b>✺</b><span>TVP — TELEWIZJA POLSKA</span><b>✺</b><span>FISKARS</span><b>✺</b><span>PHILIPS</span><b>✺</b><span>SMOLNA</span><b>✺</b><span>AKSON STUDIO</span><b>✺</b><span>BIG PICTURE</span><b>✺</b><span>NESPRESSO</span><b>✺</b><span>GREENMAX</span><b>✺</b><span>BIGRAM</span><b>✺</b><span>GOBRAIN</span><b>✺</b><span>AVORA CORE</span><b>✺</b>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="o-mnie" aria-label="O mnie">
+    <div class="about-img">
+      <img src="assets/img/ja.jpg" alt="Krystian Pakieła" loading="lazy" style="object-position:22% 40%" onerror="this.onerror=null;this.src='assets/img/product/product-06.jpg';this.style.objectPosition='';this.nextElementSibling.textContent='MÓJ KADR'">
+      <span class="about-cap">TO JA</span>
+    </div>
+    <div class="about-copy">
+      <span class="tag">(04) — O MNIE</span>
+      <p class="about-lead">Jestem <mark>fotografem</mark>, <mark>art directorem</mark> i <mark>operatorem</mark>. Łączę trzy role, żeby marka dostała spójny obraz: od koncepcji, przez plan zdjęciowy, po gotowe zdjęcia i film.</p>
+      <p>Pracuję z markami, restauracjami, artystami i agencjami. Fotografuję kampanie commercial, food, produkt, muzykę i ludzi kina, muzyki i mody. Jestem <strong>1/2</strong> <a href="https://kombounit.pl" target="_blank" rel="noopener">KOMBO.unit</a> — razem z Michałem Traczykiem tworzymy duet od strategii i produkcji contentu dla marek.</p>
+      <a class="kombo-badge" href="https://kombounit.pl" target="_blank" rel="noopener" data-cursor="KOMBO"><span class="kb-half">1/2</span><span class="kb-txt">KOMBO.unit<small>strategia + produkcja · kombounit.pl ↗</small></span></a>
+      <ul class="about-faq" id="faq">
+        <li><button><span>(01)</span>Co robię na planie?<i>↘</i></button><div><p>Prowadzę zdjęcia i kamerę, ustawiam światło, dbam o kierunek artystyczny i o to, żeby z jednego dnia zdjęciowego wyszły zarówno zdjęcia, jak i video.</p></div></li>
+        <li><button><span>(02)</span>Z kim pracuję?<i>↘</i></button><div><p>Z markami i agencjami, z gastronomią, z artystami i scenami muzycznymi, z telewizją i produkcjami filmowymi.</p></div></li>
+        <li><button><span>(03)</span>Jak wygląda współpraca?<i>↘</i></button><div><p>Brief → koncepcja i moodboard → produkcja → postprodukcja i kolor → gotowe materiały w formatach pod każdy kanał.</p></div></li>
+        <li><button><span>(04)</span>Gdzie pracuję?<i>↘</i></button><div><p>W Polsce i za granicą — w studiu, w plenerze, na scenie i w kuchni.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<!-- CONTACT / FOOTER -->
+<footer class="contact" id="kontakt">
+  <div class="contact-top">
+    <div>
+      <span class="tag">(05) — KONTAKT</span>
+      <h2>Masz projekt?<br>Zróbmy obraz.</h2>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:krystianpakiela@gmail.com" class="big-link" data-cursor="NAPISZ">krystianpakiela@gmail.com <span>↗</span></a>
+      <a href="tel:+48511156366" class="big-link" data-cursor="ZADZWOŃ">+48 511 156 366 <span>↗</span></a>
+      <div class="small-links"><a href="https://kombounit.pl" target="_blank" rel="noopener">KOMBO.unit ↗</a><a href="#top">Do góry ↑</a></div>
+    </div>
+  </div>
+  <div class="footer-word" aria-hidden="true">PAKIEŁA</div>
+  <div class="footer-meta"><span>© 2026 Krystian Pakieła</span><span>Fotograf / Art Director / Operator</span><span id="clock">--:--</span></div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Podgląd zdjęcia">
+  <button class="lb-close" aria-label="Zamknij">ZAMKNIJ ✕</button>
+  <button class="lb-prev" aria-label="Poprzednie">←</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-next" aria-label="Następne">→</button>
+</div>
+
+<!-- VIDEO MODAL -->
+<div class="vmodal" id="vmodal" aria-hidden="true" role="dialog" aria-label="Odtwarzacz video">
+  <button class="lb-close" aria-label="Zamknij">ZAMKNIJ ✕</button>
+  <button class="vm-prev" aria-label="Poprzedni film">←</button>
+  <div class="vmodal-inner">
+    <video controls playsinline></video>
+    <div class="vmodal-meta"><span class="vmodal-count"></span><div class="vmodal-title"></div></div>
+  </div>
+  <button class="vm-next" aria-label="Następny film">→</button>
+</div>
+
+</body>
+</html>
