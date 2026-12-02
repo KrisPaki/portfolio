@@ -250,6 +250,7 @@
     const landscape = ph.w > ph.h;
     const w = landscape ? 420 : 300, h = w * ph.h / ph.w;
     fig.style.width = w + 'px'; fig.style.height = h + 'px';
+    fig.style.marginLeft = -w / 2 + 'px'; fig.style.marginTop = -h / 2 + 'px';
     fig.innerHTML = `<img data-src="${ph.src}" alt="" decoding="async"><figcaption>${CATS[ph.cat]} — ${String(i + 1).padStart(2, '0')}</figcaption>`;
     world.appendChild(fig);
     const side = i % 2 ? 1 : -1;
@@ -284,7 +285,9 @@
     camZ = lerp(camZ, camTarget, reduced ? 1 : .1);
     const mx = finePointer ? (mouse.x / innerWidth - .5) : 0, my = finePointer ? (mouse.y / innerHeight - .5) : 0;
     rx = lerp(rx, my * -6, .06); ry = lerp(ry, mx * 8, .06);
-    world.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+    // perspective projection computed in JS (works the same in every browser, no CSS 3D flattening)
+    const P = 900, ay = ry * Math.PI / 180, ax = rx * Math.PI / 180;
+    const cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
     const sc = innerWidth < 700 ? .55 : 1;
     for (const pl of planes) {
       const z = pl.z + camZ;
@@ -293,7 +296,13 @@
       const o = op * pl.fade;
       pl.el.style.opacity = o.toFixed(3);
       pl.el.style.visibility = o <= 0.001 ? 'hidden' : 'visible';
-      pl.el.style.transform = `translate(-50%,-50%) translate3d(${pl.x * sc}px,${pl.y * sc}px,${z}px)`;
+      const X = pl.x * sc, Y = pl.y * sc;
+      const x1 = X * cy + z * sy, z1 = -X * sy + z * cy;
+      const y2 = Y * cx - z1 * sx, z2 = Y * sx + z1 * cx;
+      if (z2 > P - 60) { pl.el.style.visibility = 'hidden'; continue; }
+      const s = P / (P - z2);
+      pl.el.style.zIndex = String(Math.round(20000 + z2));
+      pl.el.style.transform = `translate(${(x1 * s).toFixed(1)}px,${(y2 * s).toFixed(1)}px) scale(${s.toFixed(4)})`;
     }
     depthEl.textContent = 'Z: ' + String(Math.round(camZ)).padStart(5, '0');
   }
