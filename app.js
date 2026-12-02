@@ -235,6 +235,7 @@
 
   /* ---------------- 3D SPACE ---------------- */
   const space = $('.space'), world = $('#spaceWorld'), depthEl = $('#spaceDepth');
+  if (space) {
   const spacePicks = [
     'music/music-01', 'food/food-02', 'celebrities/celebrities-06', 'product/product-03', 'commercial/commercial-17',
     'commercial/commercial-09', 'music/music-10', 'food/food-06', 'celebrities/celebrities-04', 'product/product-16',
@@ -307,6 +308,7 @@
     depthEl.textContent = 'Z: ' + String(Math.round(camZ)).padStart(5, '0');
   }
   spaceLoop();
+  }
 
   /* ---------------- INDEX ---------------- */
   const list = $('#indexList'), preview = $('.index-preview'), pImg = $('img', preview);
