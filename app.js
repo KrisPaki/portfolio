@@ -250,21 +250,34 @@
     const landscape = ph.w > ph.h;
     const w = landscape ? 420 : 300, h = w * ph.h / ph.w;
     fig.style.width = w + 'px'; fig.style.height = h + 'px';
-    fig.innerHTML = `<img src="${ph.src}" alt="" loading="lazy"><figcaption>${CATS[ph.cat]} — ${String(i + 1).padStart(2, '0')}</figcaption>`;
+    fig.innerHTML = `<img data-src="${ph.src}" alt="" decoding="async"><figcaption>${CATS[ph.cat]} — ${String(i + 1).padStart(2, '0')}</figcaption>`;
     world.appendChild(fig);
     const side = i % 2 ? 1 : -1;
     return {
-      el: fig, w, h,
+      el: fig, w, h, ready: false,
       x: side * (180 + ((i * 137) % 260)),
       y: ((i * 89) % 360) - 180,
       z: -i * DEPTH - 300,
     };
   });
   const totalDepth = planes.length * DEPTH;
+  // preload tunnel photos early so they fly in from the distance instead of popping in
+  let spaceLoaded = false;
+  function loadSpace() {
+    if (spaceLoaded) return; spaceLoaded = true;
+    planes.forEach(pl => {
+      const img = pl.el.querySelector('img');
+      img.onload = img.onerror = () => { pl.ready = true; };
+      img.src = img.dataset.src;
+    });
+  }
+  if (document.readyState === 'complete') setTimeout(loadSpace, 300);
+  else addEventListener('load', () => setTimeout(loadSpace, 300), { once: true });
   let camZ = 0, camTarget = 0, rx = 0, ry = 0;
   function spaceLoop() {
     requestAnimationFrame(spaceLoop);
     const r = space.getBoundingClientRect();
+    if (r.top < innerHeight * 4) loadSpace();
     if (r.bottom < 0 || r.top > innerHeight) return;
     const p = clamp(-r.top / (r.height - innerHeight), 0, 1);
     camTarget = p * totalDepth;
@@ -276,8 +289,10 @@
     for (const pl of planes) {
       const z = pl.z + camZ;
       const op = z > 400 ? 0 : z > 150 ? 1 - (z - 150) / 250 : z < -4200 ? 0 : z < -3000 ? 1 - (-3000 - z) / 1200 : 1;
-      pl.el.style.opacity = op.toFixed(3);
-      pl.el.style.visibility = op <= 0 ? 'hidden' : 'visible';
+      pl.fade = lerp(pl.fade || 0, pl.ready ? 1 : 0, .08);
+      const o = op * pl.fade;
+      pl.el.style.opacity = o.toFixed(3);
+      pl.el.style.visibility = o <= 0.001 ? 'hidden' : 'visible';
       pl.el.style.transform = `translate(-50%,-50%) translate3d(${pl.x * sc}px,${pl.y * sc}px,${z}px)`;
     }
     depthEl.textContent = 'Z: ' + String(Math.round(camZ)).padStart(5, '0');
