@@ -497,14 +497,14 @@
     { id: 'low-noise', t: 'Low Noise', d: 'Eksperyment wizualny' },
     { id: 'pawel', t: 'Paweł Deląg × Philips', d: 'Spot produktowy' },
     { id: 'montaz-b23', t: 'Bar / B23', d: 'UGC — Taste Dictator' },
-    { id: 'showreel-2025-09', t: 'Showreel 2026', d: 'Najlepsze kadry' },
+    { id: 'showreel-2025-09', t: 'Showreel 2026', d: 'Najlepsze kadry', p: 'showreel-2026-cover' },
     { id: 'edited-2', t: 'Smolna', d: 'David Löhlein' },
     { id: 'partnerzy-short-plansza', t: 'Kampania Fiskars', d: 'Paweł Deląg' },
   ];
   const hotStage = $('#hotStage'), hotDots = $('#hotDots');
   hotStage.innerHTML = HOT.map((v, i) => `
     <div class="hcard" data-i="${i}" data-cursor="">
-      <img src="assets/video/hot/${v.id}.jpg" alt="" loading="lazy">
+      <img src="assets/video/hot/${v.p || v.id}.jpg" alt="" loading="lazy">
       <video data-src="assets/video/hot/${v.id}.mp4" muted playsinline preload="none"></video>
       <span class="hc-num">★ ${String(i + 1).padStart(2, '0')}</span>
       <span class="hc-play">DŹWIĘK</span>
