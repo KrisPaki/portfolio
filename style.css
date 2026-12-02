@@ -111,10 +111,9 @@ body.menu-open .mobile-menu{transform:none}
 .hud-0 .c{position:absolute;width:38px;height:38px;border:2px solid #fff}
 .hud-0 .tl{top:24px;left:24px;border-right:0;border-bottom:0}
 .hud-0 .tr{top:24px;right:24px;border-left:0;border-bottom:0}
-.hud-0 .bl{bottom:64px;left:24px;border-right:0;border-top:0}
-.hud-0 .br{bottom:64px;right:24px;border-left:0;border-top:0}
+.hud-0 .bl{bottom:24px;left:24px;border-right:0;border-top:0}
+.hud-0 .br{bottom:24px;right:24px;border-left:0;border-top:0}
 .af{position:absolute;left:50%;top:45%;width:64px;height:48px;margin:-24px 0 0 -32px;border:2px solid var(--red);transition:left .25s var(--ease),top .25s var(--ease)}
-.af::after{content:"AF·C";position:absolute;top:-16px;left:0;font-family:var(--mono);font-size:9px;color:var(--red)}
 .hud-bar{position:absolute;left:0;right:0;bottom:0;height:44px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,36px);font-family:var(--mono);font-size:12px}
 .meter{display:inline-block;width:90px;height:8px;border:1px solid #fff;position:relative}
 .meter b{position:absolute;left:50%;top:-4px;width:2px;height:14px;background:var(--red);animation:meter 3s ease-in-out infinite}
