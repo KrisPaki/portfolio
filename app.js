@@ -89,11 +89,18 @@
   });
   const hero = $('.hero');
   let heroOn = false;
+  // blur via text-shadow (transparent glyph + soft shadow): no filter layers,
+  // so no visible boxes around letters and no overlap artefacts in Safari
+  function setBlur(c, b) {
+    if (b < .4) { c.style.color = ''; c.style.textShadow = ''; return; }
+    c.style.color = 'transparent';
+    c.style.textShadow = `0 0 ${(b * 1.6).toFixed(1)}px var(--ink)`;
+  }
   function heroIntro() {
     chars.forEach((c, i) => {
-      c.style.filter = 'blur(40px)';
+      setBlur(c, 40);
       c.style.transform = 'translateY(30%) scaleY(1.6)';
-      setTimeout(() => { c.style.filter = ''; c.style.transform = ''; }, 80 + i * 45);
+      setTimeout(() => { setBlur(c, 0); c.style.transform = ''; }, 80 + i * 45);
     });
     setTimeout(() => heroOn = true, 900);
   }
@@ -116,7 +123,7 @@
       const d = Math.hypot(b.left + b.width / 2 - fx, b.top + b.height / 2 - fy);
       const k = clamp(d / reach, 0, 1);
       const blur = k * k * 22 + scrollBlur;
-      c.style.filter = `blur(${blur.toFixed(1)}px)`;
+      setBlur(c, blur);
       c.style.transform = `scaleY(${(1 + k * .18).toFixed(3)})`;
     }
   }
