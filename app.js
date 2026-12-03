@@ -130,6 +130,7 @@
   heroLoop();
 
   /* ---------------- HALFTONE LENS ---------------- */
+  if ($('#halftone')) {
   const cv = $('#halftone'), ctx = cv.getContext('2d');
   const himg = new Image();
   himg.src = SHOW_MUSIC ? 'assets/img/music/music-06.jpg' : 'assets/img/commercial/commercial-05.jpg';
@@ -208,6 +209,7 @@
     if (W > 700) ctx.fillText(`X ${Math.round(lensX)}  Y ${Math.round(lensY)}  ×1.25`, lensX + lensR * .72, lensY - lensR * .78);
   }
   drawHalftone();
+  }
 
   /* ---------------- PERSPECTIVES ---------------- */
   const persp = $('.persp'), stage = $('.persp-stage'), tabs = $$('.persp-tabs button');
