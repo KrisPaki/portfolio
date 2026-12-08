@@ -319,31 +319,7 @@
   spaceLoop();
   }
 
-  /* ---------------- INDEX ---------------- */
-  const list = $('#indexList'), preview = $('.index-preview'), pImg = $('img', preview);
   const catKeys = Object.keys(CATS);
-  catKeys.forEach((k, i) => {
-    const n = PHOTOS.filter(p => p.cat === k).length;
-    const li = document.createElement('li');
-    li.innerHTML = `<button data-cat="${k}" data-cursor="WEJDŹ"><span class="num">(${String(i + 1).padStart(2, '0')})</span><span class="name">${CATS[k]}</span><span class="count">${n} kadrów</span><span class="arr">↘</span></button>`;
-    list.appendChild(li);
-  });
-  let pvTimer = null, pvX = 0, pvY = 0;
-  $$('button', list).forEach(b => {
-    const imgs = PHOTOS.filter(p => p.cat === b.dataset.cat);
-    b.addEventListener('pointerenter', () => {
-      let j = 0; pImg.src = imgs[0].src; preview.classList.add('on');
-      clearInterval(pvTimer);
-      pvTimer = setInterval(() => { j = (j + 1) % imgs.length; pImg.src = imgs[j].src; }, 650);
-    });
-    b.addEventListener('pointerleave', () => { preview.classList.remove('on'); clearInterval(pvTimer); });
-    b.addEventListener('click', () => { setFilter(b.dataset.cat); $('#galeria').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); });
-  });
-  (function pvLoop() {
-    pvX = lerp(pvX, mouse.x + 40, .15); pvY = lerp(pvY, mouse.y, .15);
-    preview.style.left = pvX + 'px'; preview.style.top = pvY + 'px';
-    requestAnimationFrame(pvLoop);
-  })();
 
   /* ---------------- GALLERY ---------------- */
   const masonry = $('#masonry'), filters = $('#filters');
@@ -415,15 +391,18 @@
 
   /* ---------------- LIGHTBOX ---------------- */
   const lb = $('#lightbox'), lbImg = $('img', lb), lbCap = $('figcaption', lb);
-  let lbI = 0;
+  let lbI = 0, lbList = [];
   function openLb(i) {
-    lbI = (i + shown.length) % shown.length;
-    const p = shown[lbI];
-    lbImg.src = p.src; lbCap.textContent = `${CATS[p.cat]} — ${lbI + 1} / ${shown.length}`;
+    lbI = (i + lbList.length) % lbList.length;
+    const p = lbList[lbI];
+    lbImg.src = p.src; lbCap.textContent = `${p.cap} — ${lbI + 1} / ${lbList.length}`;
     lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
   }
   const closeLb = () => { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); };
-  masonry.addEventListener('click', e => { const a = e.target.closest('.ph'); if (!a) return; e.preventDefault(); openLb(+a.dataset.i); });
+  masonry.addEventListener('click', e => {
+    const a = e.target.closest('.ph'); if (!a) return; e.preventDefault();
+    lbList = shown.map(p => ({ src: p.src, cap: CATS[p.cat] })); openLb(+a.dataset.i);
+  });
   $('.lb-close', lb).addEventListener('click', closeLb);
   $('.lb-prev', lb).addEventListener('click', () => openLb(lbI - 1));
   $('.lb-next', lb).addEventListener('click', () => openLb(lbI + 1));
@@ -431,6 +410,74 @@
   let tsx = 0;
   lb.addEventListener('touchstart', e => tsx = e.touches[0].clientX, { passive: true });
   lb.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tsx; if (Math.abs(dx) > 50) openLb(lbI + (dx < 0 ? 1 : -1)); });
+
+  /* ---------------- ARCHIVE (old category grid, collapsed) ---------------- */
+  const archBody = $('.archive-body'), archMore = $('#archiveMore');
+  if (archMore) {
+    archMore.textContent = `Pokaż całe archiwum — ${PHOTOS.length} kadrów ↓`;
+    archMore.addEventListener('click', () => { archBody.classList.add('open'); queueReveal(); });
+    filters.addEventListener('click', () => { archBody.classList.add('open'); queueReveal(); });
+  }
+
+  /* ---------------- PROJECTS ---------------- */
+  const PROJ = window.PROJECTS || [];
+  const pdir = id => `assets/img/projects/${id}/`;
+  const pad2 = n => String(n).padStart(2, '0');
+  const pgrid = $('#pgrid'), pj = $('#proj'), pjPhotos = $('#projPhotos');
+  let pjI = -1;
+  if (pgrid && PROJ.length) {
+    pgrid.innerHTML = PROJ.map((p, i) => `
+      <a class="pcard pc${i}" href="#projekt-${p.id}" data-i="${i}" data-cursor="OTWÓRZ">
+        <div class="pcard-img"><img src="${pdir(p.id)}${p.p[0][0]}.jpg"${p.o ? ` data-pos style="--pos:${p.o}"` : ''} alt="${p.t} — projekt Krystiana Pakieły" loading="lazy" decoding="async"></div>
+        <div class="pcard-info"><span class="pnum">${pad2(i + 1)}</span><h3>${p.t}</h3><span class="pcount">${p.p.length} kadrów ↗</span><p>${p.k}${p.y ? ' · ' + p.y : ''}</p></div>
+      </a>`).join('');
+    pgrid.addEventListener('click', e => { const a = e.target.closest('.pcard'); if (!a) return; e.preventDefault(); openProj(+a.dataset.i); });
+
+    const colsP = () => innerWidth >= 1100 ? 3 : innerWidth >= 640 ? 2 : 1;
+    let pjCols = 0;
+    function layoutProj() {
+      const p = PROJ[pjI], d = pdir(p.id);
+      pjCols = colsP();
+      const C = Array.from({ length: pjCols }, () => ({ h: 0, html: [] }));
+      p.p.forEach(([n, w, h], k) => {
+        const c = C.reduce((m, x) => x.h < m.h ? x : m);
+        c.html.push(`<a class="pph" href="${d}${n}.jpg" data-k="${k}" data-cursor="POWIĘKSZ"><img src="${d}t/${n}.jpg" srcset="${d}t/${n}.jpg 800w, ${d}${n}.jpg 1800w" sizes="(min-width:1100px) 33vw, (min-width:640px) 50vw, 100vw" width="${w}" height="${h}" style="aspect-ratio:${w}/${h}" alt="${p.t} — kadr ${k + 1}" loading="lazy" decoding="async"></a>`);
+        c.h += h / w;
+      });
+      pjPhotos.innerHTML = C.map(c => `<div class="pcol">${c.html.join('')}</div>`).join('');
+    }
+    function openProj(i) {
+      pjI = (i + PROJ.length) % PROJ.length;
+      const p = PROJ[pjI];
+      $('#projCount').textContent = `PROJEKT ${pad2(pjI + 1)} / ${pad2(PROJ.length)}`;
+      $('#projKind').textContent = p.k + (p.y ? ' · ' + p.y : '');
+      $('#projTitle').textContent = p.t;
+      $('#projDesc').textContent = p.d;
+      $('#projNextName').textContent = PROJ[(pjI + 1) % PROJ.length].t;
+      layoutProj();
+      pj.scrollTop = 0;
+      pj.classList.add('open'); pj.setAttribute('aria-hidden', 'false');
+      document.documentElement.classList.add('proj-lock');
+      history.replaceState(null, '', '#projekt-' + p.id);
+    }
+    window.closeProj = function closeProj() {
+      pj.classList.remove('open'); pj.setAttribute('aria-hidden', 'true');
+      document.documentElement.classList.remove('proj-lock');
+      history.replaceState(null, '', location.pathname + location.search);
+      pjI = -1;
+    };
+    $('#projClose').addEventListener('click', closeProj);
+    $('#projNext').addEventListener('click', () => openProj(pjI + 1));
+    pjPhotos.addEventListener('click', e => {
+      const a = e.target.closest('.pph'); if (!a) return; e.preventDefault();
+      const p = PROJ[pjI];
+      lbList = p.p.map(([n]) => ({ src: pdir(p.id) + n + '.jpg', cap: p.t }));
+      openLb(+a.dataset.k);
+    });
+    addEventListener('resize', () => { if (pjI >= 0 && colsP() !== pjCols) layoutProj(); });
+    const h0 = location.hash.match(/^#projekt-(.+)$/);
+    if (h0) { const k = PROJ.findIndex(p => p.id === h0[1]); if (k >= 0) openProj(k); }
+  }
 
   /* ---------------- VIDEO ---------------- */
   const card = (v, i, prefix) => `
@@ -583,7 +630,9 @@
   hotSet(0);
 
   addEventListener('keydown', e => {
-    if (hotVisible && !lb.classList.contains('open') && !vm.classList.contains('open')) {
+    const projOpen = pj && pj.classList.contains('open');
+    if (projOpen && !lb.classList.contains('open') && e.key === 'Escape') closeProj();
+    if (hotVisible && !projOpen && !lb.classList.contains('open') && !vm.classList.contains('open')) {
       if (e.key === 'ArrowRight') hotSet(hot + 1);
       if (e.key === 'ArrowLeft') hotSet(hot - 1);
     }

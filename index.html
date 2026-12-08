@@ -9,10 +9,11 @@
   <meta property="og:title" content="Krystian Pakieła — Fotograf / Art Director / Operator">
   <meta property="og:image" content="assets/img/commercial/commercial-05.jpg">
   <link rel="preload" href="assets/fonts/Archivo-300-900-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="fonts.css?v=27">
-  <link rel="stylesheet" href="style.css?v=27">
-  <script src="data.js?v=27" defer></script>
-  <script src="app.js?v=27" defer></script>
+  <link rel="stylesheet" href="fonts.css?v=28">
+  <link rel="stylesheet" href="style.css?v=28">
+  <script src="data.js?v=28" defer></script>
+  <script src="projects.js?v=28" defer></script>
+  <script src="app.js?v=28" defer></script>
 </head>
 <body class="is-loading">
 
@@ -30,7 +31,7 @@
   <a href="#top" class="nav-logo">KP<sup>®</sup></a>
   <nav class="nav-links" aria-label="Nawigacja">
     <a href="#perspektywy">Perspektywy</a>
-    <a href="#prace">Prace</a>
+    <a href="#prace">Projekty</a><a href="#osobiste">Osobiste</a>
     <a href="#sztosy">Video</a>
     <a href="#o-mnie">O mnie</a>
   </nav>
@@ -38,7 +39,7 @@
   <button class="nav-burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
 </header>
 <div class="mobile-menu" aria-hidden="true">
-  <a href="#perspektywy">Perspektywy</a><a href="#prace">Prace</a><a href="#sztosy">Video</a><a href="#o-mnie">O mnie</a><a href="#kontakt">Kontakt</a>
+  <a href="#perspektywy">Perspektywy</a><a href="#prace">Projekty</a><a href="#osobiste">Osobiste</a><a href="#sztosy">Video</a><a href="#o-mnie">O mnie</a><a href="#kontakt">Kontakt</a>
 </div>
 
 <main id="top">
@@ -114,27 +115,39 @@
     </div>
   </section>
 
-  <!-- WORK INDEX -->
-  <section class="index" id="prace" aria-label="Kategorie prac">
+  <!-- PROJECTS -->
+  <section class="projects" id="prace" aria-label="Projekty">
     <div class="index-head">
-      <h2 class="mega">PRACE</h2>
-      <p>Różne światy, jedno oko. Najedź, żeby podejrzeć, kliknij, żeby wejść.</p>
+      <div><span class="tag">(02) — PROJEKTY</span><h2 class="mega">PROJEKTY</h2></div>
+      <p>Wybrane realizacje dla marek — od kampanii TVP po premierę Ferrari. Każdy projekt to osobna historia. Kliknij, żeby wejść.</p>
     </div>
-    <ul class="index-list" id="indexList"></ul>
-    <div class="index-preview" aria-hidden="true"><img alt=""></div>
+    <div class="pgrid" id="pgrid"></div>
+  </section>
+
+  <!-- PERSONAL / ART -->
+  <section class="art" id="osobiste" aria-label="Projekty osobiste">
+    <div class="index-head">
+      <div><span class="tag">(03) — POZA ZLECENIEM</span><h2 class="mega">OSOBISTE</h2></div>
+      <p>Autorskie sesje portretowe i podróże — to, co fotografuję dla siebie, bez briefu i bez klienta.</p>
+    </div>
+    <div class="art-grid">
+      <div class="art-slot"><span class="tag">SERIA 01</span><h3>Portrety</h3><p>Autorskie sesje kobiece</p><em>SZKIC — tu wejdą Twoje zdjęcia</em></div>
+      <div class="art-slot"><span class="tag">SERIA 02</span><h3>Podróże</h3><p>Miejsca, ludzie, światło</p><em>SZKIC — tu wejdą Twoje zdjęcia</em></div>
+      <div class="art-slot"><span class="tag">SERIA 03</span><h3>Eksperymenty</h3><p>Kolor, ruch, forma</p><em>SZKIC — opcjonalnie</em></div>
+    </div>
   </section>
 
   <!-- GALLERY -->
-  <section class="gallery" id="galeria" aria-label="Galeria">
+  <section class="gallery archive" id="galeria" aria-label="Archiwum zdjęć">
     <div class="gallery-bar">
-      <span class="tag">(02) — GALERIA</span>
+      <span class="tag">(04) — ARCHIWUM</span>
       <div class="filters" id="filters"></div>
       <div class="view-toggle" role="group" aria-label="Widok">
         <button data-view="masonry" class="active">Siatka</button>
         <button data-view="strip">Taśma</button>
       </div>
     </div>
-    <div class="masonry" id="masonry"></div>
+    <div class="archive-body"><div class="masonry" id="masonry"></div><button class="archive-more" id="archiveMore">Pokaż całe archiwum ↓</button></div>
   </section>
 
   <!-- HOT CUTS -->
@@ -202,7 +215,7 @@
       <span class="about-cap">TO JA</span>
     </div>
     <div class="about-copy">
-      <span class="tag">(03) — O MNIE</span>
+      <span class="tag">(05) — O MNIE</span>
       <p class="about-lead">Jestem <mark>fotografem</mark>, <mark>art directorem</mark> i <mark>operatorem</mark>. Łączę trzy role, żeby marka dostała spójny obraz: od koncepcji, przez plan zdjęciowy, po gotowe zdjęcia i film.</p>
       <p>Pracuję z markami, restauracjami, artystami i agencjami. Fotografuję kampanie commercial, food, produkt, muzykę i ludzi kina, muzyki i mody. Jestem <strong>1/2</strong> <a href="https://kombounit.pl" target="_blank" rel="noopener">KOMBO.unit</a> — razem z Michałem Traczykiem tworzymy duet od strategii i produkcji contentu dla marek.</p>
       <a class="kombo-badge" href="https://kombounit.pl" target="_blank" rel="noopener" data-cursor="KOMBO"><span class="kb-half">1/2</span><span class="kb-txt">KOMBO.unit<small>strategia + produkcja · kombounit.pl ↗</small></span></a>
@@ -221,7 +234,7 @@
 <footer class="contact" id="kontakt">
   <div class="contact-top">
     <div>
-      <span class="tag">(04) — KONTAKT</span>
+      <span class="tag">(06) — KONTAKT</span>
       <h2>Masz projekt?<br>Zróbmy obraz.</h2>
     </div>
     <div class="contact-links">
@@ -235,6 +248,15 @@
 </footer>
 
 <!-- LIGHTBOX -->
+<div class="proj" id="proj" aria-hidden="true" role="dialog" aria-label="Projekt">
+  <div class="proj-bar"><span class="proj-count tag" id="projCount">01 / 09</span><button class="proj-close" id="projClose">Zamknij ✕</button></div>
+  <div class="proj-inner">
+    <header class="proj-head"><span class="tag" id="projKind"></span><h2 id="projTitle"></h2><p id="projDesc"></p></header>
+    <div class="proj-photos" id="projPhotos"></div>
+    <button class="proj-next" id="projNext"><span class="tag">NASTĘPNY PROJEKT</span><b id="projNextName"></b><i>→</i></button>
+  </div>
+</div>
+
 <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Podgląd zdjęcia">
   <button class="lb-close" aria-label="Zamknij">ZAMKNIJ ✕</button>
   <button class="lb-prev" aria-label="Poprzednie">←</button>
