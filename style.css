@@ -388,6 +388,8 @@ body.menu-open .mobile-menu{transform:none}
 .pcard{grid-column:span 6;display:block;color:inherit;text-decoration:none}
 .pc0,.pc3{grid-column:span 7}.pc1,.pc2{grid-column:span 5}
 .pcard.s3{grid-column:span 4}
+.pcard.s2{grid-column:span 6}
+.s2 .pcard-img{height:clamp(280px,34vw,560px)}
 .pcard-img{overflow:hidden;height:clamp(280px,40vw,640px);background:var(--ink-2)}
 .s3 .pcard-img{height:clamp(260px,30vw,480px)}
 .pcard-img img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block;transition:transform 1.2s var(--ease),filter .6s}
@@ -403,8 +405,8 @@ body.menu-open .mobile-menu{transform:none}
 @media (max-width:760px){
   .pgrid{grid-template-columns:minmax(0,1fr)}
   .s3 h3{font-size:clamp(22px,6vw,32px)}
-  .pcard,.pc0,.pc1,.pc2,.pc3,.pcard.s3{grid-column:auto}
-  .pcard-img,.s3 .pcard-img{height:auto;aspect-ratio:4/5}
+  .pcard,.pc0,.pc1,.pc2,.pc3,.pcard.s3,.pcard.s2{grid-column:auto}
+  .pcard-img,.s3 .pcard-img,.s2 .pcard-img{height:auto;aspect-ratio:4/5}
 }
 
 /* project view */
@@ -476,3 +478,20 @@ html.proj-lock,html.proj-lock body{overflow:hidden}
   .more-video .reel-grid{grid-template-columns:minmax(0,1fr)}
   .mv-sub small{display:none}
 }
+
+/* mobile: projekty w 2 kolumnach, żeby szybciej dojść do filmów */
+@media (max-width:760px){
+  .projects{padding:9vh var(--pad) 6vh}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}
+  .pcard,.pc0,.pc1,.pc2,.pc3,.pcard.s3,.pcard.s2{grid-column:auto}
+  .pc0{grid-column:1/-1}
+  .pcard-img,.s3 .pcard-img,.s2 .pcard-img{height:auto;aspect-ratio:4/5}
+  .pc0 .pcard-img{aspect-ratio:4/3}
+  .pcard-info{grid-template-columns:auto 1fr;column-gap:8px;padding-top:8px}
+  .pcard h3,.s3 h3{font-size:clamp(15px,4.4vw,20px);font-variation-settings:"wdth" 100;line-height:1.05}
+  .pc0 h3{font-size:clamp(22px,7vw,30px)}
+  .pnum{font-size:10px}
+  .pcount{display:none}
+  .pcard-info p{grid-column:2;font-size:9px;letter-spacing:.03em;line-height:1.3}
+}
+@media (max-width:760px){.archive{padding-top:5vh;padding-bottom:6vh}.archive-body{max-height:62vh}.archive-body::after{height:30vh}}
