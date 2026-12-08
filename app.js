@@ -427,7 +427,7 @@
   let pjI = -1;
   if (pgrid && PROJ.length) {
     pgrid.innerHTML = PROJ.map((p, i) => `
-      <a class="pcard pc${i}" href="#projekt-${p.id}" data-i="${i}" data-cursor="OTWÓRZ">
+      <a class="pcard pc${i}${i >= 4 ? ' s3' : ''}" href="#projekt-${p.id}" data-i="${i}" data-cursor="OTWÓRZ">
         <div class="pcard-img"><img src="${pdir(p.id)}${p.p[0][0]}.jpg"${p.o ? ` data-pos style="--pos:${p.o}"` : ''} alt="${p.t} — projekt Krystiana Pakieły" loading="lazy" decoding="async"></div>
         <div class="pcard-info"><span class="pnum">${pad2(i + 1)}</span><h3>${p.t}</h3><span class="pcount">${p.p.length} kadrów ↗</span><p>${p.k}${p.y ? ' · ' + p.y : ''}</p></div>
       </a>`).join('');
