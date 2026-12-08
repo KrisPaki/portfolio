@@ -486,12 +486,22 @@
   const card = (v, i, prefix) => `
     <article class="vcard" data-video="assets/video/${v.id}.mp4" data-title="${v.t}" data-cursor="PLAY">
       <video src="assets/video/${v.id}.mp4" poster="assets/video/${v.id}.jpg" muted loop playsinline preload="none"></video>
-      <span class="vnum">${prefix}${String(i + 1).padStart(2, '0')}</span><span class="vtc">● LIVE</span>
+      <span class="vtc">● LIVE</span>
       <div class="vinfo"><h4>${v.t}</h4><p>${v.d}</p></div>
     </article>`;
   $('#railVertical').innerHTML = VIDEOS.vertical.map((v, i) => card(v, i, 'V')).join('');
   $('#gridLandscape').innerHTML = VIDEOS.landscape.map((v, i) => card(v, i, 'H')).join('');
   const feature = $('.reel-feature'); feature.dataset.cursor = 'PLAY';
+  const mvSec = $('#wiecej-video'), mvToggle = $('#mvToggle');
+  $('#mvCount').textContent = `${VIDEOS.vertical.length + VIDEOS.landscape.length} realizacji`;
+  mvToggle.addEventListener('click', () => {
+    const open = !mvSec.classList.contains('open');
+    mvSec.classList.toggle('open', open); mvToggle.setAttribute('aria-expanded', open);
+    if (!open) {
+      $$('.vcard', mvSec).forEach(c => { $('video', c).pause(); c.classList.remove('playing'); });
+      mvSec.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    }
+  });
 
   const vcards = $$('.vcard');
   const playCard = (c, on) => {

@@ -448,3 +448,31 @@ html.proj-lock,html.proj-lock body{overflow:hidden}
 .archive-more:hover{color:var(--red);border-color:var(--red)}
 .archive-body.open{max-height:none;overflow:visible}
 .archive-body.open::after,.archive-body.open .archive-more{display:none}
+
+/* ================= WIĘCEJ VIDEO (zwinięte) ================= */
+.more-video{background:var(--ink);color:var(--paper);padding:6vh var(--pad);border-top:1px solid var(--line)}
+.mv-toggle{width:100%;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;column-gap:24px;text-align:left;padding:10px 0;transition:color .3s}
+.mv-toggle b{font-weight:900;font-variation-settings:"wdth" 125;font-size:clamp(28px,5vw,80px);line-height:.9;text-transform:uppercase}
+.mv-toggle em{font-style:normal;font-family:var(--mono);font-size:12px;opacity:.6}
+.mv-toggle i{font-style:normal;font-size:clamp(32px,4vw,64px);line-height:1;transition:transform .5s var(--ease)}
+.mv-toggle:hover{color:var(--red)}
+.more-video.open .mv-toggle i{transform:rotate(45deg)}
+.mv-body{display:none;padding-top:4vh}
+.more-video.open .mv-body{display:block}
+.mv-sub{display:flex;align-items:baseline;gap:14px;font-weight:850;font-variation-settings:"wdth" 112;font-size:clamp(22px,2.4vw,36px);text-transform:uppercase;margin:5vh 0 2vh;border-bottom:1px solid var(--line);padding-bottom:10px}
+.mv-sub:first-child{margin-top:0}
+.mv-sub small{margin-left:auto;font-family:var(--mono);font-size:11px;font-weight:400;text-transform:none;opacity:.6}
+.more-video .reel-rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;overflow:visible;padding-bottom:0}
+.more-video .reel-rail .vcard{width:auto;aspect-ratio:9/16}
+.more-video .reel-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.more-video .vcard{border-radius:2px}
+@media (max-width:900px){.more-video .reel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .mv-toggle{grid-template-columns:1fr auto;row-gap:6px}
+  .mv-toggle .tag,.mv-toggle b,.mv-toggle em{grid-column:1}
+  .mv-toggle i{grid-column:2;grid-row:1/4}
+  .more-video .reel-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+  .more-video .reel-rail .vcard{width:62vw;flex:0 0 auto}
+  .more-video .reel-grid{grid-template-columns:minmax(0,1fr)}
+  .mv-sub small{display:none}
+}

@@ -9,11 +9,11 @@
   <meta property="og:title" content="Krystian Pakieła — Fotograf / Art Director / Operator">
   <meta property="og:image" content="assets/img/commercial/commercial-05.jpg">
   <link rel="preload" href="assets/fonts/Archivo-300-900-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="fonts.css?v=28">
-  <link rel="stylesheet" href="style.css?v=28">
-  <script src="data.js?v=28" defer></script>
-  <script src="projects.js?v=28" defer></script>
-  <script src="app.js?v=28" defer></script>
+  <link rel="stylesheet" href="fonts.css?v=29">
+  <link rel="stylesheet" href="style.css?v=29">
+  <script src="data.js?v=29" defer></script>
+  <script src="projects.js?v=29" defer></script>
+  <script src="app.js?v=29" defer></script>
 </head>
 <body class="is-loading">
 
@@ -131,11 +131,22 @@
       </div>
     </div>
 
-    <h3 class="video-sub"><span>(A)</span> W pionie <small>9:16 — social first</small></h3>
-    <div class="reel-rail" id="railVertical"></div>
+  </section>
 
-    <h3 class="video-sub"><span>(B)</span> W poziomie <small>16:9 — kampanie i filmy marek</small></h3>
-    <div class="reel-grid" id="gridLandscape"></div>
+  <!-- MORE VIDEO (collapsed) -->
+  <section class="more-video" id="wiecej-video" aria-label="Więcej video">
+    <button class="mv-toggle" id="mvToggle" aria-expanded="false" aria-controls="mvBody">
+      <span class="tag">WIĘCEJ VIDEO</span>
+      <b>Pion i poziom</b>
+      <em id="mvCount"></em>
+      <i aria-hidden="true">+</i>
+    </button>
+    <div class="mv-body" id="mvBody">
+      <h3 class="mv-sub">W pionie <small>9:16 — social first</small></h3>
+      <div class="reel-rail" id="railVertical"></div>
+      <h3 class="mv-sub">W poziomie <small>16:9 — kampanie i filmy marek</small></h3>
+      <div class="reel-grid" id="gridLandscape"></div>
+    </div>
   </section>
 
   <!-- CLIENTS MARQUEE -->
