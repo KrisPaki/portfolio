@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventy — Krystian Pakieła</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Krystian Pakieła — fotografia eventowa.">
+<meta property="og:title" content="Eventy — Krystian Pakieła">
+<meta property="og:image" content="img/full/bar-01.webp">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preload" href="../assets/fonts/Archivo-300-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts.css?v=26">
+<style>
+:root{--red:#ff2a12;--ink:#0b0b0b;--paper:#efe9df;--line:rgba(239,233,223,.16);--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--sans:"Archivo",system-ui,sans-serif;--pad:clamp(16px,3vw,40px);--ease:cubic-bezier(.2,.8,.1,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink)}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--red);color:var(--ink)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);color:var(--ink);transition:background .3s,color .3s}
+.nav.scrolled{background:rgba(11,11,11,.85);color:var(--paper);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.logo{font-weight:900;font-variation-settings:"wdth" 125;font-size:20px;letter-spacing:-.02em}
+.logo sup{font-size:9px;vertical-align:top}
+.pill{border:1.5px solid currentColor;border-radius:99px;padding:8px 16px;font-size:13px;font-weight:600;text-transform:uppercase;transition:background .3s,color .3s,border-color .3s}
+.pill:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.nav.scrolled .pill:hover{background:var(--red);border-color:var(--red);color:var(--ink)}
+.head{background:var(--red);color:var(--ink);padding:110px var(--pad) var(--pad);display:flex;flex-direction:column;gap:18px}
+.head-top{display:flex;align-items:center;gap:14px}
+.head-top i{flex:1;height:1px;background:currentColor}
+.head h1{font-weight:900;font-variation-settings:"wdth" 62;font-size:clamp(90px,24vw,420px);line-height:.8;letter-spacing:-.02em;text-transform:uppercase}
+.head-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.head p{font-size:clamp(16px,1.6vw,22px);font-weight:500;max-width:34ch;line-height:1.2}
+.gallery{display:flex;gap:12px;align-items:flex-start;padding:var(--pad)}
+.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px}
+.ph{display:block;position:relative;overflow:hidden;background:#161616;cursor:zoom-in;isolation:isolate}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s var(--ease),transform 1.2s var(--ease)}
+.ph img.in{opacity:1;transform:none}
+.ph:hover img.in{transform:scale(1.03)}
+.ph::after{content:attr(data-n);position:absolute;left:10px;top:10px;font-family:var(--mono);font-size:10px;background:var(--red);color:var(--ink);padding:2px 6px;opacity:0;transition:opacity .3s}
+.ph:hover::after{opacity:1}
+footer{border-top:1px solid var(--line);margin:0 var(--pad);padding:40px 0 calc(var(--pad) + 10px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+footer .big{font-weight:900;font-variation-settings:"wdth" 62;font-size:clamp(40px,7vw,110px);line-height:.85;text-transform:uppercase}
+footer .links{display:flex;flex-direction:column;gap:8px;font-size:clamp(16px,1.6vw,22px);font-weight:600}
+footer .links a:hover{color:var(--red)}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,8,8,.97);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s}
+.lb.open{opacity:1;pointer-events:auto}
+.lb img{max-width:90vw;max-height:84vh;object-fit:contain;user-select:none}
+.lb-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);font-family:var(--mono);font-size:12px}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:60px;height:60px;border-radius:50%;border:1.5px solid var(--line);font-size:22px;background:rgba(11,11,11,.6);transition:background .3s,color .3s,border-color .3s}
+.lb-nav:hover{background:var(--red);border-color:var(--red);color:var(--ink)}
+.lb-prev{left:clamp(8px,3vw,40px)}.lb-next{right:clamp(8px,3vw,40px)}
+@media (max-width:760px){
+  .gallery{gap:8px;padding:8px}.col{gap:8px}
+  .lb-nav{top:auto;bottom:22px;transform:none;width:52px;height:52px}
+  .head{padding-top:90px}
+}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav">
+  <a class="logo" href="../" aria-label="Krystian Pakieła — portfolio">KP<sup>®</sup></a>
+  <a class="pill" href="mailto:krystianpakiela@gmail.com">Pogadajmy ↗</a>
+</nav>
+<header class="head">
+  <div class="head-top"><span class="tag">Krystian Pakieła</span><i></i><span class="tag">Fotografia eventowa</span></div>
+  <h1>Eventy</h1>
+  <div class="head-bottom">
+    <p>Kolacje, bary, premiery i imprezy firmowe — klimat wieczoru w kadrze.</p>
+    <span class="tag" id="count"></span>
+  </div>
+</header>
+<main class="gallery" id="gallery"></main>
+<footer>
+  <div class="big">Krystian<br>Pakieła</div>
+  <div class="links">
+    <a href="mailto:krystianpakiela@gmail.com">krystianpakiela@gmail.com ↗</a>
+    <a href="tel:+48511156366">+48 511 156 366 ↗</a>
+    <a href="../">Pełne portfolio ↗</a>
+  </div>
+</footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="lb-top"><span id="lbCount"></span><button id="lbClose">ZAMKNIJ ✕</button></div>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Poprzednie">←</button>
+  <img id="lbImg" alt="">
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Następne">→</button>
+</div>
+<script>
+const PHOTOS = [["bar-01",960,640],["event-10",960,640],["extra-03",960,639],["extra-04",639,960],["bar-09",960,640],["mindspace-04",640,960],["event-01",960,640],["bar-02",640,960],["mindspace-08",960,640],["extra-05",639,960],["event-12",960,640],["bar-11",640,960],["extra-02",960,641],["event-11",640,960],["bar-06",960,640],["event-04",960,640],["bar-10",640,960],["event-13",960,640],["bar-03",640,960],["event-03",960,640],["mindspace-03",960,640],["extra-01",960,641],["bar-12",640,960],["event-14",960,640],["bar-07",960,640],["mindspace-10",640,960],["event-08",960,640],["bar-14",960,640],["event-15",960,640],["bar-04",640,960],["event-22",960,640],["mindspace-09",960,640],["bar-13",640,960],["mindspace-11",640,960],["bar-05",960,640],["event-16",960,640],["event-09",960,640],["mindspace-05",960,640],["bar-08",960,640],["mindspace-12",960,640],["mindspace-13",960,640]].map(([n, w, h]) => ({ n, w, h }));
+const $ = s => document.querySelector(s);
+const gal = $('#gallery');
+$('#count').textContent = PHOTOS.length + ' kadrów';
+const colsFor = w => w > 1100 ? 3 : w > 560 ? 2 : 1;
+let cols = 0;
+function render() {
+  cols = colsFor(innerWidth);
+  const c = Array.from({ length: cols }, () => { const d = document.createElement('div'); d.className = 'col'; return d; });
+  const hgt = new Array(cols).fill(0);
+  PHOTOS.forEach((p, i) => {
+    const k = hgt.indexOf(Math.min(...hgt));
+    const a = document.createElement('a');
+    a.className = 'ph'; a.href = 'img/full/' + p.n + '.webp'; a.dataset.i = i; a.dataset.n = String(i + 1).padStart(2, '0');
+    a.style.aspectRatio = p.w + '/' + p.h;
+    const img = new Image(); img.alt = ''; img.decoding = 'async';
+    img.onload = () => img.classList.add('in');
+    img.src = 'img/thumb/' + p.n + '.webp';
+    a.appendChild(img); c[k].appendChild(a); hgt[k] += p.h / p.w;
+  });
+  gal.replaceChildren(...c);
+}
+render();
+addEventListener('resize', () => { if (colsFor(innerWidth) !== cols) render(); });
+const nav = $('#nav'), head = $('.head');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > head.offsetHeight - 60), { passive: true });
+// lightbox
+const lb = $('#lb'), lbImg = $('#lbImg');
+let cur = 0;
+function show(i) {
+  cur = (i + PHOTOS.length) % PHOTOS.length;
+  lbImg.src = 'img/full/' + PHOTOS[cur].n + '.webp';
+  $('#lbCount').textContent = String(cur + 1).padStart(2, '0') + ' / ' + PHOTOS.length;
+  [cur - 1, cur + 1].forEach(j => { const p = PHOTOS[(j + PHOTOS.length) % PHOTOS.length]; new Image().src = 'img/full/' + p.n + '.webp'; });
+}
+function openLb(i) { show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
+function closeLb() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+gal.addEventListener('click', e => { const a = e.target.closest('.ph'); if (!a) return; e.preventDefault(); openLb(+a.dataset.i); });
+$('#lbClose').onclick = closeLb; $('#lbPrev').onclick = () => show(cur - 1); $('#lbNext').onclick = () => show(cur + 1);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+addEventListener('keydown', e => { if (!lb.classList.contains('open')) return; if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+let tx = null;
+lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+</script>
+</body>
+</html>
