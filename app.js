@@ -213,6 +213,7 @@
 
   /* ---------------- PERSPECTIVES ---------------- */
   const persp = $('.persp'), stage = $('.persp-stage'), tabs = $$('.persp-tabs button');
+  if (persp) {
   const pVideo = $('.pm-2'), prog = $('.persp-progress i'), af = $('#afPoint'), tc = $('#tc');
   let mode = -1, tcStart = 0;
   function setMode(m) {
@@ -241,6 +242,8 @@
     tc.textContent = `00:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}:${String(f).padStart(2, '0')}`;
   }
   tcLoop();
+  window.__persp = { setMode, prog };
+  }
 
   /* ---------------- 3D SPACE ---------------- */
   const space = $('.space'), world = $('#spaceWorld'), depthEl = $('#spaceDepth');
@@ -655,10 +658,12 @@
     navEl.classList.toggle('dark', !!under);
     navEl.dataset.bg = !under ? 'ink' : under.matches('.hero, .video') ? 'red' : 'paper';
     navEl.classList.toggle('scrolled', scrollY > 40);
-    const r = persp.getBoundingClientRect();
-    const p = clamp(-r.top / (r.height - innerHeight), 0, 1);
-    prog.style.width = p * 100 + '%';
-    if (r.top < innerHeight && r.bottom > 0) setMode(Math.min(2, Math.floor(p * 3)));
+    if (persp) {
+      const r = persp.getBoundingClientRect();
+      const p = clamp(-r.top / (r.height - innerHeight), 0, 1);
+      window.__persp.prog.style.width = p * 100 + '%';
+      if (r.top < innerHeight && r.bottom > 0) window.__persp.setMode(Math.min(2, Math.floor(p * 3)));
+    }
   }
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
