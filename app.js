@@ -507,12 +507,10 @@
   const HOT = [
     { id: 'low-noise', t: 'Low Noise', d: 'Eksperyment wizualny' },
     { id: 'pawel', t: 'Paweł Deląg × Philips', d: 'Spot produktowy' },
-    { id: 'tcl-kino-domowe', t: 'TCL × Kino domowe', d: 'Kampania TCL 75C8L' },
     { id: 'montaz-b23', t: 'Bar / B23', d: 'UGC — Taste Dictator' },
     { id: 'showreel-2025-09', t: 'Showreel 2026', d: 'Najlepsze kadry', p: 'showreel-2026-cover' },
     { id: 'edited-2', t: 'Smolna', d: 'David Löhlein' },
     { id: 'partnerzy-short-plansza', t: 'Kampania Fiskars', d: 'Paweł Deląg' },
-    { id: 'tcl-prezent', t: 'TCL × Prezent', d: 'Kampania TCL 65C7L' },
   ];
   const hotStage = $('#hotStage'), hotDots = $('#hotDots');
   hotStage.innerHTML = HOT.map((v, i) => `
