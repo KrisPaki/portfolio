@@ -88,7 +88,8 @@ footer .links a:hover{color:var(--red)}
   <button class="lb-nav lb-next" id="lbNext" aria-label="Następne">→</button>
 </div>
 <script>
-const PHOTOS = [["bar-01",960,640],["event-10",960,640],["extra-03",960,639],["extra-04",639,960],["bar-09",960,640],["mindspace-04",640,960],["event-01",960,640],["bar-02",640,960],["mindspace-08",960,640],["extra-05",639,960],["event-12",960,640],["bar-11",640,960],["extra-02",960,641],["event-11",640,960],["bar-06",960,640],["event-04",960,640],["bar-10",640,960],["event-13",960,640],["bar-03",640,960],["event-03",960,640],["extra-01",960,641],["bar-12",640,960],["event-14",960,640],["bar-07",960,640],["mindspace-10",640,960],["event-08",960,640],["bar-14",960,640],["event-15",960,640],["bar-04",640,960],["event-22",960,640],["mindspace-09",960,640],["bar-13",640,960],["bar-05",960,640],["event-16",960,640],["event-09",960,640],["mindspace-05",960,640],["bar-08",960,640],["mindspace-12",960,640],["mindspace-13",960,640]].map(([n, w, h]) => ({ n, w, h }));
+const src = n => n.includes('.') ? n : n + '.webp';
+const PHOTOS = [["bar-01",960,640],["club-01.jpg",800,1200],["event-10",960,640],["extra-03",960,639],["extra-04",639,960],["club-02.jpg",800,1200],["bar-09",960,640],["mindspace-04",640,960],["event-01",960,640],["club-03.jpg",800,1200],["bar-02",640,960],["mindspace-08",960,640],["extra-05",639,960],["club-04.jpg",1200,800],["event-12",960,640],["bar-11",640,960],["extra-02",960,641],["club-05.jpg",1200,800],["event-11",640,960],["bar-06",960,640],["event-04",960,640],["club-06.jpg",800,1200],["bar-10",640,960],["event-13",960,640],["bar-03",640,960],["club-07.jpg",800,1200],["event-03",960,640],["extra-01",960,641],["bar-12",640,960],["club-08.jpg",800,1200],["event-14",960,640],["bar-07",960,640],["mindspace-10",640,960],["club-09.jpg",800,1200],["event-08",960,640],["bar-14",960,640],["event-15",960,640],["club-10.jpg",800,1200],["bar-04",640,960],["event-22",960,640],["mindspace-09",960,640],["club-11.jpg",800,1200],["bar-13",640,960],["bar-05",960,640],["event-16",960,640],["club-12.jpg",800,1200],["event-09",960,640],["mindspace-05",960,640],["bar-08",960,640],["mindspace-12",960,640],["mindspace-13",960,640]].map(([n, w, h]) => ({ n, w, h }));
 const $ = s => document.querySelector(s);
 const gal = $('#gallery');
 $('#count').textContent = PHOTOS.length + ' kadrów';
@@ -101,11 +102,11 @@ function render() {
   PHOTOS.forEach((p, i) => {
     const k = hgt.indexOf(Math.min(...hgt));
     const a = document.createElement('a');
-    a.className = 'ph'; a.href = 'img/full/' + p.n + '.webp'; a.dataset.i = i; a.dataset.n = String(i + 1).padStart(2, '0');
+    a.className = 'ph'; a.href = 'img/full/' + src(p.n); a.dataset.i = i; a.dataset.n = String(i + 1).padStart(2, '0');
     a.style.aspectRatio = p.w + '/' + p.h;
     const img = new Image(); img.alt = ''; img.decoding = 'async';
     img.onload = () => img.classList.add('in');
-    img.src = 'img/thumb/' + p.n + '.webp';
+    img.src = 'img/thumb/' + src(p.n);
     a.appendChild(img); c[k].appendChild(a); hgt[k] += p.h / p.w;
   });
   gal.replaceChildren(...c);
@@ -119,9 +120,9 @@ const lb = $('#lb'), lbImg = $('#lbImg');
 let cur = 0;
 function show(i) {
   cur = (i + PHOTOS.length) % PHOTOS.length;
-  lbImg.src = 'img/full/' + PHOTOS[cur].n + '.webp';
+  lbImg.src = 'img/full/' + src(PHOTOS[cur].n);
   $('#lbCount').textContent = String(cur + 1).padStart(2, '0') + ' / ' + PHOTOS.length;
-  [cur - 1, cur + 1].forEach(j => { const p = PHOTOS[(j + PHOTOS.length) % PHOTOS.length]; new Image().src = 'img/full/' + p.n + '.webp'; });
+  [cur - 1, cur + 1].forEach(j => { const p = PHOTOS[(j + PHOTOS.length) % PHOTOS.length]; new Image().src = 'img/full/' + src(p.n); });
 }
 function openLb(i) { show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
 function closeLb() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
