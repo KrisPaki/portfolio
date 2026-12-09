@@ -14,20 +14,18 @@
   const PHOTOS = (window.PHOTOS || []).filter(p => !HIDDEN.includes(p.cat) && (p.cat !== 'architecture' || ARCH_KEEP.some(k => p.src.includes(k + '.'))));
   const CATS = Object.fromEntries(Object.entries(window.CATS || {}).filter(([k]) => !HIDDEN.includes(k)));
 
-  // one mosaic under the Sztosy carousel; s: w = wide (2x2), v = vertical (1x3), f = feature (3x3), b = big (4x4)
+  // one mosaic under the Sztosy carousel; s: w = wide (2x2), v = vertical (1x3), f = feature (3x3) — rows zig-zag: [f v] [w w] [v f] [w w] [f v]
   const VIDEOS = [
     { id: 'nespresso-kinoteka', t: 'Nespresso × Kinoteka', d: 'Kawa i spotkania w Kinotece', s: 'f' },
     { id: 'showreel', t: 'Showreel', d: 'Wybrane realizacje', s: 'v' },
-    { id: 'rozlewnia-metali', t: 'Rozlewnia Metali', d: 'Film firmowy', s: 'w' },
-    { id: 'przepis-na-ciastka', t: 'Przepis na ciastka', d: 'Video kulinarne', s: 'v' },
-    { id: 'spedz-dzien', t: 'Spędź dzień', d: 'Historia opowiedziana w pionie', s: 'v' },
     { id: 'bigram', t: 'BIGRAM', d: 'Film rekrutacyjny', s: 'w' },
-    { id: 'foremki', t: 'Foremki', d: 'Produkt w kolorze', s: 'v' },
-    { id: 'oddychanie', t: 'Oddychanie', d: 'Pionowa realizacja video', s: 'v', m: 'w' },
     { id: 'gobrain', t: 'GoBrain', d: 'Film edukacyjny', s: 'w' },
-    { id: 'niunia-kas', t: 'Fashion Reel', d: '2026', s: 'b' },
+    { id: 'spedz-dzien', t: 'Spędź dzień', d: 'Historia opowiedziana w pionie', s: 'v' },
+    { id: 'niunia-kas', t: 'Fashion Reel', d: '2026', s: 'f' },
     { id: 'greenmax', t: 'GreenMax', d: 'Materiał ekspercki', s: 'w' },
     { id: 'czarek', t: 'AVORA CORE', d: 'Podcast intro', s: 'w' },
+    { id: 'rozlewnia-metali', t: 'Rozlewnia Metali', d: 'Film firmowy', s: 'f' },
+    { id: 'oddychanie', t: 'Oddychanie', d: 'Pionowa realizacja video', s: 'v' },
   ];
 
   /* ---------------- pointer state ---------------- */
