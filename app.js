@@ -24,7 +24,7 @@
     { id: 'niunia-kas', t: 'Fashion Reel', d: '2026', s: 'f' },
     { id: 'greenmax', t: 'GreenMax', d: 'Materiał ekspercki', s: 'w' },
     { id: 'czarek', t: 'AVORA CORE', d: 'Podcast intro', s: 'w' },
-    { id: 'rozlewnia-metali', t: 'Rozlewnia Metali', d: 'Film firmowy', s: 'f' },
+    { id: 'rozlewnia-mieso', t: 'Rozlewnia Metali', d: 'Film firmowy', s: 'f' },
     { id: 'oddychanie', t: 'Oddychanie', d: 'Pionowa realizacja video', s: 'v' },
   ];
 
