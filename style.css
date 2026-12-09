@@ -495,3 +495,30 @@ html.proj-lock,html.proj-lock body{overflow:hidden}
   .pcard-info p{grid-column:2;font-size:9px;letter-spacing:.03em;line-height:1.3}
 }
 @media (max-width:760px){.archive{padding-top:5vh;padding-bottom:6vh}.archive-body{max-height:62vh}.archive-body::after{height:30vh}}
+
+/* WSZYSTKIE FILMY — jedna mozaika pod Sztosami, odsłonięta do połowy */
+.vall{padding:12vh var(--pad) 0}
+.vall-head{display:flex;align-items:baseline;gap:16px;font-weight:900;font-variation-settings:"wdth" 112;font-size:clamp(28px,3.6vw,56px);text-transform:uppercase;line-height:1;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:3vh}
+.vall-head em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:12px;font-weight:400;color:var(--red)}
+.vall-body{position:relative;max-height:120vh;overflow:hidden;container-type:inline-size}
+.vall-body::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40vh;background:linear-gradient(transparent,var(--ink) 85%);pointer-events:none;z-index:2}
+.vall-body.open{max-height:none;overflow:visible}
+.vall-body.open::after,.vall-body.open .vall-more{display:none}
+.vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:calc((100cqw - 42px) / 4 * .58);grid-auto-flow:dense;gap:14px}
+.vgrid .vcard{width:100%;height:100%;border-radius:2px}
+.vgrid .vs-w{grid-column:span 2;grid-row:span 2}
+.vgrid .vs-v{grid-row:span 3}
+.vgrid .vs-f{grid-column:span 3;grid-row:span 3}
+.vgrid .vs-b{grid-column:span 4;grid-row:span 4}
+.vgrid .vs-f h4,.vgrid .vs-b h4{font-size:clamp(28px,4vw,64px);font-variation-settings:"wdth" 62}
+.vgrid .vs-f .vinfo,.vgrid .vs-b .vinfo{padding:22px}
+@media (max-width:760px){
+  .vall{padding-top:8vh}
+  .vall-body{max-height:95vh}
+  .vall-body::after{height:30vh}
+  .vgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:calc((100cqw - 10px) / 2 * .58);gap:10px}
+  .vgrid .vs-f,.vgrid .vs-b{grid-column:span 2;grid-row:span 2}
+  .vgrid h4{font-size:17px}
+  .vgrid .vm-w{grid-column:span 2;grid-row:span 2}
+  .vall-head em{white-space:nowrap}
+}

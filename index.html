@@ -9,11 +9,11 @@
   <meta property="og:title" content="Krystian Pakieła — Fotograf / Art Director / Operator">
   <meta property="og:image" content="assets/img/commercial/commercial-05.jpg">
   <link rel="preload" href="assets/fonts/Archivo-300-900-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="fonts.css?v=34">
-  <link rel="stylesheet" href="style.css?v=34">
-  <script src="data.js?v=34" defer></script>
-  <script src="projects.js?v=34" defer></script>
-  <script src="app.js?v=34" defer></script>
+  <link rel="stylesheet" href="fonts.css?v=36">
+  <link rel="stylesheet" href="style.css?v=36">
+  <script src="data.js?v=36" defer></script>
+  <script src="projects.js?v=36" defer></script>
+  <script src="app.js?v=36" defer></script>
 </head>
 <body class="is-loading">
 
@@ -107,45 +107,12 @@
       <button class="hot-next" aria-label="Następny film">→</button>
     </div>
     <div class="hot-dots" id="hotDots"></div>
-  </section>
-
-  <!-- VIDEO -->
-  <section class="video" id="video" aria-label="Video">
-    <div class="video-frame">
-      <div class="frame-line light">
-        <span>REALIZACJE VIDEO</span><i></i>
-        <span class="pill">PARTIA&nbsp;II</span><i></i>
-        <span>@KOMBO.UNIT</span>
+    <div class="vall" id="wszystkie-filmy">
+      <h3 class="vall-head"><span>Wszystkie realizacje</span><em id="vallCount"></em></h3>
+      <div class="vall-body" id="vallBody">
+        <div class="vgrid" id="vgrid"></div>
+        <button class="archive-more vall-more" id="vallMore"></button>
       </div>
-      <h2 class="video-title">W RUCHU</h2>
-      <p class="micro-copy">REKLAMA — FILM FIRMOWY — REKRUTACJA — EDUKACJA — FOOD — FASHION — SOCIAL VERTICAL — PODCAST — REKLAMA — FILM FIRMOWY — REKRUTACJA — EDUKACJA — FOOD — FASHION — SOCIAL VERTICAL — PODCAST</p>
-    </div>
-
-    <div class="reel-feature" data-video="assets/video/nespresso-kinoteka.mp4" data-title="Nespresso × Kinoteka">
-      <video src="assets/video/nespresso-kinoteka.mp4" poster="assets/video/nespresso-kinoteka.jpg" muted loop playsinline preload="metadata"></video>
-      <div class="reel-feature-info">
-        <span class="tag">FEATURED</span>
-        <h3>Nespresso × Kinoteka</h3>
-        <p>Kawa i spotkania w Kinotece</p>
-        <span class="play-btn">▶ Odtwórz z dźwiękiem</span>
-      </div>
-    </div>
-
-  </section>
-
-  <!-- MORE VIDEO (collapsed) -->
-  <section class="more-video" id="wiecej-video" aria-label="Więcej video">
-    <button class="mv-toggle" id="mvToggle" aria-expanded="false" aria-controls="mvBody">
-      <span class="tag">WIĘCEJ VIDEO</span>
-      <b>Pion i poziom</b>
-      <em id="mvCount"></em>
-      <i aria-hidden="true">+</i>
-    </button>
-    <div class="mv-body" id="mvBody">
-      <h3 class="mv-sub">W pionie <small>9:16 — social first</small></h3>
-      <div class="reel-rail" id="railVertical"></div>
-      <h3 class="mv-sub">W poziomie <small>16:9 — kampanie i filmy marek</small></h3>
-      <div class="reel-grid" id="gridLandscape"></div>
     </div>
   </section>
 

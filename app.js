@@ -14,23 +14,21 @@
   const PHOTOS = (window.PHOTOS || []).filter(p => !HIDDEN.includes(p.cat) && (p.cat !== 'architecture' || ARCH_KEEP.some(k => p.src.includes(k + '.'))));
   const CATS = Object.fromEntries(Object.entries(window.CATS || {}).filter(([k]) => !HIDDEN.includes(k)));
 
-  const VIDEOS = {
-    vertical: [
-      { id: 'showreel', t: 'Showreel', d: 'Wybrane realizacje' },
-      { id: 'przepis-na-ciastka', t: 'Przepis na ciastka', d: 'Video kulinarne' },
-      { id: 'spedz-dzien', t: 'Spędź dzień', d: 'Historia opowiedziana w pionie' },
-      { id: 'foremki', t: 'Foremki', d: 'Produkt w kolorze' },
-      { id: 'oddychanie', t: 'Oddychanie', d: 'Pionowa realizacja video' },
-    ],
-    landscape: [
-      { id: 'rozlewnia-metali', t: 'Rozlewnia Metali', d: 'Film firmowy' },
-      { id: 'bigram', t: 'BIGRAM', d: 'Film rekrutacyjny' },
-      { id: 'niunia-kas', t: 'Fashion Reel', d: '2026' },
-      { id: 'gobrain', t: 'GoBrain', d: 'Film edukacyjny' },
-      { id: 'greenmax', t: 'GreenMax', d: 'Materiał ekspercki' },
-      { id: 'czarek', t: 'AVORA CORE', d: 'Podcast intro' },
-    ],
-  };
+  // one mosaic under the Sztosy carousel; s: w = wide (2x2), v = vertical (1x3), f = feature (3x3), b = big (4x4)
+  const VIDEOS = [
+    { id: 'nespresso-kinoteka', t: 'Nespresso × Kinoteka', d: 'Kawa i spotkania w Kinotece', s: 'f' },
+    { id: 'showreel', t: 'Showreel', d: 'Wybrane realizacje', s: 'v' },
+    { id: 'rozlewnia-metali', t: 'Rozlewnia Metali', d: 'Film firmowy', s: 'w' },
+    { id: 'przepis-na-ciastka', t: 'Przepis na ciastka', d: 'Video kulinarne', s: 'v' },
+    { id: 'spedz-dzien', t: 'Spędź dzień', d: 'Historia opowiedziana w pionie', s: 'v' },
+    { id: 'bigram', t: 'BIGRAM', d: 'Film rekrutacyjny', s: 'w' },
+    { id: 'foremki', t: 'Foremki', d: 'Produkt w kolorze', s: 'v' },
+    { id: 'oddychanie', t: 'Oddychanie', d: 'Pionowa realizacja video', s: 'v', m: 'w' },
+    { id: 'gobrain', t: 'GoBrain', d: 'Film edukacyjny', s: 'w' },
+    { id: 'niunia-kas', t: 'Fashion Reel', d: '2026', s: 'b' },
+    { id: 'greenmax', t: 'GreenMax', d: 'Materiał ekspercki', s: 'w' },
+    { id: 'czarek', t: 'AVORA CORE', d: 'Podcast intro', s: 'w' },
+  ];
 
   /* ---------------- pointer state ---------------- */
   const mouse = { x: innerWidth / 2, y: innerHeight / 2, active: false };
@@ -489,25 +487,17 @@
   }
 
   /* ---------------- VIDEO ---------------- */
-  const card = (v, i, prefix) => `
-    <article class="vcard" data-video="assets/video/${v.id}.mp4" data-title="${v.t}" data-cursor="PLAY">
+  const card = v => `
+    <article class="vcard vs-${v.s}${v.m ? ' vm-' + v.m : ''}" data-video="assets/video/${v.id}.mp4" data-title="${v.t}" data-cursor="PLAY">
       <video src="assets/video/${v.id}.mp4" poster="assets/video/${v.id}.jpg" muted loop playsinline preload="none"></video>
       <span class="vtc">● LIVE</span>
       <div class="vinfo"><h4>${v.t}</h4><p>${v.d}</p></div>
     </article>`;
-  $('#railVertical').innerHTML = VIDEOS.vertical.map((v, i) => card(v, i, 'V')).join('');
-  $('#gridLandscape').innerHTML = VIDEOS.landscape.map((v, i) => card(v, i, 'H')).join('');
-  const feature = $('.reel-feature'); feature.dataset.cursor = 'PLAY';
-  const mvSec = $('#wiecej-video'), mvToggle = $('#mvToggle');
-  $('#mvCount').textContent = `${VIDEOS.vertical.length + VIDEOS.landscape.length} realizacji`;
-  mvToggle.addEventListener('click', () => {
-    const open = !mvSec.classList.contains('open');
-    mvSec.classList.toggle('open', open); mvToggle.setAttribute('aria-expanded', open);
-    if (!open) {
-      $$('.vcard', mvSec).forEach(c => { $('video', c).pause(); c.classList.remove('playing'); });
-      mvSec.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
-    }
-  });
+  $('#vgrid').innerHTML = VIDEOS.map(card).join('');
+  $('#vallCount').textContent = `${VIDEOS.length} filmów`;
+  const vallBody = $('#vallBody'), vallMore = $('#vallMore');
+  vallMore.textContent = `Pokaż wszystkie filmy — ${VIDEOS.length} ↓`;
+  vallMore.addEventListener('click', () => vallBody.classList.add('open'));
 
   const vcards = $$('.vcard');
   const playCard = (c, on) => {
@@ -524,9 +514,6 @@
     const vio = new IntersectionObserver(es => es.forEach(e => playCard(e.target, e.intersectionRatio > .6)), { threshold: [0, .6, 1] });
     vcards.forEach(c => vio.observe(c));
   }
-  // featured autoplays muted when in view
-  const fv = $('video', feature);
-  new IntersectionObserver(es => es.forEach(e => e.isIntersecting && !reduced ? fv.play().catch(() => {}) : fv.pause()), { threshold: .35 }).observe(feature);
 
   // Video player with a playlist: ← / → (buttons, keys, swipe) switch films without closing,
   // and the next film starts by itself when one ends.
@@ -542,7 +529,7 @@
     vmVideo.play().catch(() => {});
   }
   function openVideo(list, i, name = '') {
-    vcards.forEach(c => playCard(c, false)); fv.pause(); hotPause();
+    vcards.forEach(c => playCard(c, false)); hotPause();
     vList = list; vListName = name;
     vm.classList.add('open'); vm.setAttribute('aria-hidden', 'false');
     showVideo(i);
@@ -553,10 +540,7 @@
     if (vListName === 'hot' && vIdx !== hot) hotSet(vIdx); else hotPlayActive(); // keep the carousel on the last watched film
   }
   const listOf = cards => cards.map(c => ({ src: c.dataset.video, title: c.dataset.title }));
-  const railCards = $$('.vcard', $('#railVertical')), gridCards = $$('.vcard', $('#gridLandscape'));
-  railCards.forEach((c, i) => c.addEventListener('click', () => openVideo(listOf(railCards), i, 'rail')));
-  gridCards.forEach((c, i) => c.addEventListener('click', () => openVideo(listOf(gridCards), i, 'grid')));
-  feature.addEventListener('click', () => openVideo(listOf([feature, ...gridCards]), 0, 'grid'));
+  vcards.forEach((c, i) => c.addEventListener('click', () => openVideo(listOf(vcards), i, 'grid')));
   vmVideo.addEventListener('ended', () => { if (vList.length > 1) showVideo(vIdx + 1); });
   $('.lb-close', vm).addEventListener('click', closeVideo);
   $('.vm-prev', vm).addEventListener('click', () => showVideo(vIdx - 1));
@@ -668,11 +652,11 @@
   });
 
   /* ---------------- scroll-driven bits ---------------- */
-  const navEl = $('.nav'), lightSecs = $$('.hero, .video, .persp, .about');
+  const navEl = $('.nav'), lightSecs = $$('.hero, .persp, .about');
   function onScroll() {
     const under = lightSecs.find(s => { const b = s.getBoundingClientRect(); return b.top <= 30 && b.bottom > 30; });
     navEl.classList.toggle('dark', !!under);
-    navEl.dataset.bg = !under ? 'ink' : under.matches('.hero, .video') ? 'red' : 'paper';
+    navEl.dataset.bg = !under ? 'ink' : under.matches('.hero') ? 'red' : 'paper';
     navEl.classList.toggle('scrolled', scrollY > 40);
     if (persp) {
       const r = persp.getBoundingClientRect();
