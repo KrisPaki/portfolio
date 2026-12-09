@@ -23,7 +23,7 @@
     { id: 'spedz-dzien', t: 'Spędź dzień', d: 'Historia opowiedziana w pionie', s: 'v' },
     { id: 'niunia-kas', t: 'Fashion Reel', d: '2026', s: 'f' },
     { id: 'greenmax', t: 'GreenMax', d: 'Materiał ekspercki', s: 'w' },
-    { id: 'czarek', t: 'AVORA CORE', d: 'Podcast intro', s: 'w' },
+    { id: 'czarek', t: 'Brill Media', d: 'Podcast intro', s: 'w' },
     { id: 'rozlewnia-mieso', t: 'Rozlewnia Metali', d: 'Film firmowy', s: 'f' },
     { id: 'oddychanie', t: 'Oddychanie', d: 'Pionowa realizacja video', s: 'v' },
   ];
